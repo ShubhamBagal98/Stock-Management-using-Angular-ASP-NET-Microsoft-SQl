@@ -1,0 +1,52 @@
+<div class="container mt-4">
+  <div class="row g-4">
+    <!-- Total Employees -->
+    <div class="col-md-6">
+      <div class="card bg-darker-gray h-100 text-white">
+        <div  class="card-body text-center">
+          <h5 class="card-title">Total Sale</h5>
+          <h2>{{totalSaleAmount| currency:'INR':'symbol'}}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attendance -->
+    <div class="col-md-6">
+      <div class="card bg-darker-gray h-100 text-white">
+        <div class="card-body text-center">
+          <h5 class="card-title">Total Purchase</h5>
+          <h2>{{totalPurchaseAmount |currency:'INR':'symbol'}}</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- Departments -->
+    <!-- <div class="col-md-4">
+      <div class="card bg-darker-gray h-100 text-white">
+        <div class="card-body text-center">
+          <h5 class="card-title">Total Supplier</h5>
+          <h2>3</h2>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</div>
+ <div class="table-responsive mt-5">
+                <table class="table table-striped table-bordered align-middle text-center">
+                    <thead class="table">
+                        <tr class="row-cols-3">
+                            <th class="col-4">Category</th> 
+                            <th class="col-4">Product Name</th>
+                            <th class="col-3">Quantity In Stock</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let product of products">
+                            <td>{{ product.category.categoryName }}</td>
+                            <td>{{ product.productName }}</td>
+                            <td>{{ product.quantityInStock }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+  

@@ -1,0 +1,18 @@
+<div class="wrapper">
+        <div class="inner">
+                <form [formGroup]="_frmGroup" >
+                        <!-- {{ _frmGroup.value | json }} -->
+                        <h1><i class="bi bi-dropbox"></i> StackIQ</h1>
+                        <h3>Login</h3>
+                        <div class="form-wrapper">
+                                <label for="">Username</label>
+                                <input type="text" class="form-control" id="username" formControlName="username">
+                        </div>
+                        <div class="form-wrapper">
+                                <label for="">Password</label>
+                                <input type="password" class="form-control" id="password" formControlName="password">
+                        </div>
+                        <button class="login-btn" (click)="login()">Login</button>
+                </form>
+        </div>
+</div>

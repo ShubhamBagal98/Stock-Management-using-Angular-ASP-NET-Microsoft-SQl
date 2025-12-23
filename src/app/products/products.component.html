@@ -1,0 +1,136 @@
+<h4>Products</h4>
+<ul ngbNav #nav="ngbNav" [(activeId)]="active" (navChange)="onTabChange($event)" class="nav-tabs">
+    <li [ngbNavItem]="1">
+        <button ngbNavLink>Add</button>
+        <ng-template ngbNavContent>
+            <form [formGroup]="_frmGroup">
+                <!-- {{_frmGroup.value | json}} -->
+                <div class="row d-grid gap-3 mt-4 ">
+                    <div class="col-md-6">
+                        <input type="text" name="supplier" id="Product" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Product Name" required formControlName="productName">
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="Category" formControlName="categoryId" required>
+                            <option value="">Select Category</option>
+                            <option *ngFor="let db of categories" [value]="db.categoryId">
+                                {{db.categoryName}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" name="Price" id="Price" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Price" required formControlName="price">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="text" name="QuantityInStock" id="quantityInStock"
+                            class="w-100 h-100 ps-2 form-control" placeholder="Quantity In Stock" required
+                            formControlName="quantityInStock">
+                    </div>
+                    <div class="col-md-6 d-flex gap-4">
+                        <div *ngIf="_frmGroup.get('productName')!.invalid && (_frmGroup.get('productName')!.touched || _frmGroup.get('productName')!.dirty)"
+                            class="text-danger">
+                            Product Name Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('categoryId')!.invalid && (_frmGroup.get('categoryId')!.touched || _frmGroup.get('categoryId')!.dirty)"
+                            class="text-danger">
+                            Category Name Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('price')!.invalid && (_frmGroup.get('price')!.touched || _frmGroup.get('price')!.dirty)"
+                            class="text-danger">
+                            Price Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('quantityInStock')!.invalid && (_frmGroup.get('quantityInStock')!.touched || _frmGroup.get('quantityInStock')!.dirty)"
+                            class="text-danger">
+                            Quantity In Stock Required!
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-outline-success w-100" (click)="save()">Save</button>
+                    </div>
+
+                </div>
+            </form>
+        </ng-template>
+    </li>
+    <li [ngbNavItem]="2">
+        <button ngbNavLink>Details</button>
+        <ng-template ngbNavContent>
+            <!-- <div class="col-12 col-md-6 mb-4" style="display: flex; gap: 10px;">
+                <input type="search" class="form-control" placeholder="Search"
+                    style=" border:1px solid rgb(203, 202, 202);"><button
+                    class="btn btn-outline-dark w-25">Search</button>
+            </div> -->
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle text-center">
+                    <thead class="table">
+                        <tr>
+                             <th scope="col">#</th>
+                            <th scope="col">Id</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Per Unit Price</th>
+                            <th scope="col">Quantity In Stock</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let db of products; index as i">
+                             <td>
+                                <div class="d-flex flex-wrap justify-content-center gap-1">
+                                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Update"
+                                        (click)="openmodal(content,db.productId)"><i class="bi bi-arrow-repeat"></i></button>
+                                </div>
+                            </td>
+                            <td scope="row">{{db.productId}}</td>
+                            <td>{{db.productName}}</td>
+                            <td>{{db.category.categoryName}}</td>
+                            <td>{{db.price | currency:'INR':'symbol'}}</td>
+                            <td>{{db.quantityInStock}}</td>
+                           
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </ng-template>
+    </li>
+</ul>
+<div [ngbNavOutlet]="nav" class="mt-2"></div>
+
+<!-- Modal -->
+<ng-template #content let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Update</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="_frmGroup">
+            {{_frmGroup.value | json}}
+            <div class="mb-3">
+                <label for="ProductName">Product Name</label>
+                <div class="input-group">
+                    <input id="" class="form-control" required formControlName="productName" />
+                </div>
+                <label for="CategoryName">Category Name</label>
+                <select class="form-select" id="Category" formControlName="categoryId" required>
+                    <option value="">Select Category</option>
+                    <option *ngFor="let db of categories" [value]="db.categoryId">
+                        {{db.categoryName}}
+                    </option>
+                </select>
+                <label for="Price">Price</label>
+                <div class="input-group">
+                    <input id="" class="form-control" required formControlName="price" />
+                </div>
+                <label for="QuantityInStock">Quantity In Stock</label>
+                <div class="input-group">
+                    <input id="" class="form-control" required formControlName="quantityInStock" />
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-success" (click)="update()"
+            (click)="modal.close('Save click')">Save</button>
+    </div>
+</ng-template>

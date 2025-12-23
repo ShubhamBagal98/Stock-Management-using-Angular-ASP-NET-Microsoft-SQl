@@ -1,0 +1,18 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  /* Theme Colors */
+  --color-primary: #FF6B35;       /* Bright Orange */
+  --color-secondary: #2E2E2E;     /* Charcoal */
+  --color-accent: #F7C59F;        /* Sand */
+  --color-bg: #FAFAFA;            /* Light Gray */
+  --color-text: #1E1E1E;          /* Dark */
+--lightorange:rgb(246, 104, 48);
+  /* Text */
+  --font-main: 'Segoe UI', sans-serif;
+  --font-size: 15px;
+
+  /* Spacing */
+  --padding: 20px;
+  --sidebar-width: 220px;
+  --header-height: 50px;
+}

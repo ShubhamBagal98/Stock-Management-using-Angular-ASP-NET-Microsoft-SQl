@@ -1,0 +1,181 @@
+<h4>Purchases</h4>
+<ul ngbNav #nav="ngbNav" [(activeId)]="active" (navChange)="onTabChange($event)" class="nav-tabs">
+    <li [ngbNavItem]="1">
+        <button ngbNavLink>Add</button>
+        <ng-template ngbNavContent>
+            <form [formGroup]="_frmGroup">
+                <!-- {{_frmGroup.value | json}} -->
+                <div class="row d-grid gap-3 mt-4 ">
+                    <div class="col-md-6">
+                        <select class="form-select" id="product" formControlName="productId" required>
+                            <option value="">Select Product</option>
+                            <option *ngFor="let db of products" [value]="db.productId">
+                                {{db.productName}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <select class="form-select" id="product" formControlName="supplierId" required>
+                            <option value="">Select Supplier</option>
+                            <option *ngFor="let db of suppliers" [value]="db.supplierId">
+                                {{db.supplierName}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="date" name="date" id="date" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Sale Date" required formControlName="purchaseDate">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" name="Quantity" id="quantity" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Quantity" required formControlName="quantity" (input)="calculateTotal()">
+                    </div>
+                    <div class="col-md-6">
+                        <input type="number" name="unitPrice" id="unitPrice" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Per Unit Price" required formControlName="unitPrice"
+                            (input)="calculateTotal()"> 
+                    </div>
+                    <div class="alert alert-warning col-md-6" role="alert">
+                        Total Amount: <strong>{{total| currency:'INR':'symbol'}}</strong>
+                    </div>
+                    <div class="col-md-6 d-flex gap-4">
+                        <div *ngIf="_frmGroup.get('productId')!.invalid && (_frmGroup.get('productId')!.touched || _frmGroup.get('productId')!.dirty)"
+                            class="text-danger">
+                            Product Name Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('supplierId')!.invalid && (_frmGroup.get('supplierId')!.touched || _frmGroup.get('supplierId')!.dirty)"
+                            class="text-danger">
+                            Product Name Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('purchaseDate')!.invalid && (_frmGroup.get('purchaseDate')!.touched || _frmGroup.get('purchaseDate')!.dirty)"
+                            class="text-danger">
+                            Date Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('quantity')!.invalid && (_frmGroup.get('quantity')!.touched || _frmGroup.get('quantity')!.dirty)"
+                            class="text-danger">
+                            Quantity Required!
+                        </div>
+                        <div *ngIf="_frmGroup.get('unitPrice')!.invalid && (_frmGroup.get('unitPrice')!.touched || _frmGroup.get('unitPrice')!.dirty)"
+                            class="text-danger">
+                            Unit Price Required!
+                        </div>
+                        <!-- <div *ngIf="_frmGroup.get('total')!.invalid && (_frmGroup.get('total')!.touched || _frmGroup.get('total')!.dirty)"
+                            class="text-danger">
+                            Total Amount Required!
+                        </div> -->
+                    </div>
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-outline-success w-100" (click)="save()">Purchase</button>
+                    </div>
+
+                </div>
+            </form>
+        </ng-template>
+    </li>
+    <li [ngbNavItem]="2">
+        <button ngbNavLink>Details</button>
+        <ng-template ngbNavContent>
+            <!-- <div class="col-12 col-md-6 mb-4" style="display: flex; gap: 10px;">
+                <input type="search" class="form-control" placeholder="Search"
+                    style=" border:1px solid rgb(203, 202, 202);"><button
+                    class="btn btn-outline-dark w-25">Search</button>
+            </div> -->
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle text-center">
+                    <thead class="table">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Purchase Id</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Supplier Name</th>
+                            <th scope="col">Purchase Date</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Per Unit Price</th>
+                            <th scope="col">Total Amount</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let db of purchases; index as i">
+                            <td>
+                                <div class="d-flex flex-wrap justify-content-center gap-1">
+                                    <button type="button" class="btn btn-outline-primary"data-bs-toggle="tooltip" data-bs-placement="top" title="Update"
+                                        (click)="openmodal(content,db.productId)"><i class="bi bi-arrow-repeat"></i></button>
+                                    <button type="button" class="btn btn-outline-danger"data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"
+                                        (click)="deleteSale(db.purchaseId)"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </td>
+                            <td scope="row">{{db.purchaseId}}</td>
+                            <td>{{db.product.productName}}</td>
+                            <td>{{db.supplier.supplierName}}</td>
+                            <td>{{db.purchaseDate | date: 'dd-MMM-yyyy'}}</td>
+                            <td>{{db.quantity}}</td>
+                            <td>{{db.unitPrice | currency:'INR':'symbol'}}</td>
+                            <td>{{db.total}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </ng-template>
+    </li>
+</ul>
+<div [ngbNavOutlet]="nav" class="mt-2"></div>
+
+<!-- Modal -->
+<ng-template #content let-modal>
+    <div class="modal-header">
+        <h4 class="modal-title" id="modal-basic-title">Update</h4>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+    </div>
+    <div class="modal-body">
+        <form [formGroup]="_frmGroup">
+            {{_frmGroup.value | json}}
+            <div class="mb-3 row gap-3">
+                <div class="mb-3">
+                    <label for="ProductName">Product Name</label>
+                    <select class="form-select" id="product" formControlName="productId" required>
+                        <option value="">Select Product</option>
+                        <option *ngFor="let db of products" [value]="db.productId">
+                            {{db.productName}}
+                        </option>
+                    </select>
+                    <label for="CategoryName">Supplier Name</label>
+                    <select class="form-select" id="product" formControlName="supplierId" required>
+                        <option value="">Select Supplier</option>
+                        <option *ngFor="let db of suppliers" [value]="db.supplierId">
+                            {{db.supplierName}}
+                        </option>
+                    </select>
+                    <label for="Price">Date</label>
+                    <div class="input-group">
+                        <input type="date" name="date" id="date" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Sale Date" required formControlName="purchaseDate">
+                    </div>
+                    <label for="QuantityInStock">Quantity</label>
+                    <div class="input-group">
+                        <input type="number" name="Quantity" id="quantity" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Quantity" required formControlName="quantity" (input)="calculateTotal()">
+                    </div>
+                    <label for="unitPrice">Per Unit Price</label>
+                    <div class="input-group">
+                        <input type="number" name="unitPrice" id="unitPrice" class="w-100 h-100 ps-2 form-control"
+                            placeholder="Per Unit Price" required formControlName="unitPrice"
+                            (input)="calculateTotal()">
+                    </div>
+                    <div class="input-group">
+                        <div class="alert alert-warning col-md-12 mt-3" role="alert">
+                            Total Amount: <strong>{{total}}</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-success" (click)="update()"
+                        (click)="modal.close('Save click')">Save</button>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+
+</ng-template>

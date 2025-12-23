@@ -1,0 +1,39 @@
+<app-login *ngIf="!isLoggedIn"></app-login>
+<div *ngIf="isLoggedIn">
+  <header>
+    <button class="hamburger" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+    <h1><i class="bi bi-dropbox"></i> StockIQ</h1>
+  </header>
+
+  <div class="layout">
+    <aside class="aside" [class.mobile-open]="sidebarOpen">
+      <a routerLink="/home" routerLinkActive="active" (click)="closeSidebar()">
+        <i class="bi bi-columns"></i>Dashboard
+      </a>
+      <a routerLink="/product" routerLinkActive="active" (click)="closeSidebar()">
+        <i class="bi bi-box"></i>Products
+      </a>
+      <a routerLink="/category" routerLinkActive="active" (click)="closeSidebar()">
+        <i class="bi bi-list-check"></i> Categories
+      </a>
+      <a routerLink="/supplier" routerLinkActive="active" (click)="closeSidebar()">
+        <i class="bi bi-truck"></i> Suppliers
+      </a>
+      <a routerLink="/sale" routerLinkActive="active" (click)="closeSidebar()">
+        <i class="bi bi-caret-up-square"></i>Sales
+      </a>
+      <a routerLink="/purchase" routerLinkActive="active" (click)="closeSidebar()">
+        <i class="bi bi-caret-down-square"></i> Purchases
+      </a>
+
+      <a routerLinkActive="active" *ngIf="isLoggedIn" (click)="logout()">
+        <i class="bi bi-box-arrow-in-left"></i> LogOut
+      </a>
+    </aside>
+
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+  </div>

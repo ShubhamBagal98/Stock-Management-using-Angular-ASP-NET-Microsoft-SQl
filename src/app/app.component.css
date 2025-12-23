@@ -1,0 +1,124 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+header {
+  height: 80px;
+  background-color: #FF6B35; /* Primary */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  border-bottom: 2px solid #F7C59F; /* Accent */
+}
+
+/* Layout container */
+.layout {
+  display: flex;
+  height: calc(100vh - 80px); /* Full height minus updated header */
+}
+
+/* Sidebar */
+.aside {  
+  width: 180px;
+  background-color: #2E2E2E; /* Secondary */
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Sidebar Links */
+aside a {
+  display: flex;
+  align-items: center;
+  color: #F7C59F; /* Accent */
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 7px;
+}
+
+aside a i {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+/* Hover effect */
+aside a:hover {
+  background-color: #FF6B35; /* Primary */
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Active route */
+aside a.active {
+  background-color: #FFFFFF;
+  color: #FF6B35; /* Primary */
+  font-weight: 700;
+  border-left: 4px solid #FF6B35;
+}
+
+/* Main content */
+main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color:var(--color-bg); /* Background */
+  color: #1E1E1E; /* Text */
+}
+
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  margin-right: 20px;
+  cursor: pointer;
+}
+h1{
+  font-family: 'Times New Roman', Times, serif;
+  font-style: oblique;
+  font-weight: 800;
+}
+
+/* Mobile responsive overrides */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    z-index: 1001;
+  }
+
+  .aside {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 180px;
+    height: calc(100vh - 80px);
+    background-color: #2E2E2E;
+    transition: left 0.3s ease;
+    z-index: 1000;
+  }
+
+  .aside.mobile-open {
+    left: 0;
+  }
+
+  main {
+    margin-left: 0 !important;
+  }
+}
